@@ -14,6 +14,10 @@ app.use(
 );
 app.use(express.json());
 
+app.get('/', (req, res) => {
+  res.json({ status: 'ok', message: 'House Construction API running' });
+});
+
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: 'House Construction API running' });
 });

@@ -36,6 +36,8 @@ For Vercel, set `VITE_API_BASE` in the project environment variables to the depl
 3. Copy the connection string and set it in `server/.env` as `MONGODB_URI`.
 
 ## API
+- `GET /` — API status
+- `GET /api/health` — health check
 - `POST /api/enquiries` — create enquiry
 - `GET /api/enquiries` — list enquiries (basic)
 
