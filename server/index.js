@@ -6,13 +6,17 @@ require('dotenv').config();
 const enquiryRoutes = require('./routes/enquiryRoutes');
 
 const app = express();
-const clientOrigin = (process.env.CLIENT_ORIGIN || 'http://localhost:5173')
-  .trim()
-  .replace(/\/+$/, '');
+const clientOrigins = [
+  ...(process.env.CLIENT_ORIGIN || '')
+    .split(',')
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
+    .filter(Boolean),
+  'http://localhost:5173',
+];
 
 app.use(
   cors({
-    origin: [clientOrigin, 'http://localhost:5173'],
+    origin: [...new Set(clientOrigins)],
     credentials: true,
   })
 );
