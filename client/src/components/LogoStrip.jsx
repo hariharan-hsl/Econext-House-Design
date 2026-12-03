@@ -75,28 +75,31 @@ const partners = [
   },
 ];
 
+/* Duplicate the list so the marquee loops seamlessly. */
+const loop = [...partners, ...partners];
+
 export default function LogoStrip({ title = 'Trusted by leading material & energy partners' }) {
   return (
     <section className="logostrip" aria-label="Partner logos">
       <div className="container">
         <p className="logostrip-title">{title}</p>
-        <div className="logostrip-row">
-          {partners.map((p, i) => (
-            <motion.div
-              key={p.name}
-              className="logostrip-item"
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.5 }}
-              transition={{ duration: 0.45, delay: i * 0.07 }}
-              style={{ color: p.color }}
-            >
-              <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
-                {p.mark}
-              </svg>
-              <span>{p.name}</span>
-            </motion.div>
-          ))}
+        <div className="logostrip-marquee" role="presentation">
+          <div className="logostrip-track" onMouseEnter={(e) => (e.currentTarget.style.animationPlayState = 'paused')} onMouseLeave={(e) => (e.currentTarget.style.animationPlayState = 'running')}>
+            {loop.map((p, i) => (
+              <motion.div
+                key={`${p.name}-${i}`}
+                className="logostrip-item"
+                style={{ color: p.color }}
+                whileHover={{ scale: 1.02 }}
+                transition={{ type: 'spring', stiffness: 400, damping: 22 }}
+              >
+                <svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true">
+                  {p.mark}
+                </svg>
+                <span>{p.name.toUpperCase()}</span>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

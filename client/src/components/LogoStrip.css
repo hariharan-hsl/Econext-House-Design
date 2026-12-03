@@ -1,64 +1,142 @@
 .logostrip {
-  padding: 46px 0;
-  background: var(--white);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  padding: 56px 0;
+  background: #ffffff;
+  border-top: 1px solid #f0f0f0;
+  border-bottom: 1px solid #f0f0f0;
+  position: relative;
+  overflow: hidden;
 }
 
 .logostrip-title {
   text-align: center;
   text-transform: uppercase;
-  letter-spacing: 0.2em;
-  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  font-size: 0.68rem;
   font-weight: 700;
-  color: var(--muted);
-  margin-bottom: 28px;
+  color: #9aa3b1;
+  margin-bottom: 32px;
 }
 
-.logostrip-row {
+/* Marquee viewport */
+.logostrip-marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    black 0%,
+    black 6%,
+    transparent 15%,
+    transparent 85%,
+    black 94%,
+    black 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    black 0%,
+    black 6%,
+    transparent 15%,
+    transparent 85%,
+    black 94%,
+    black 100%
+  );
+}
+
+/* Infinite scrolling track — CSS keyframes animation */
+.logostrip-track {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
+  gap: clamp(48px, 6vw, 96px);
+  width: max-content;
+  padding: 12px 0;
+  will-change: transform;
+  animation: scroll 20s linear infinite;
 }
 
+.logostrip-track:hover {
+  animation-play-state: paused;
+}
+
+/* Keyframes: move left by half the track width (seamless loop) */
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Individual partner item — clean, no background, no borders */
 .logostrip-item {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  flex: 1 1 150px;
-  justify-content: center;
-  padding: 10px 8px;
-  filter: grayscale(0.35);
-  opacity: 0.78;
-  transition: transform 0.3s ease, opacity 0.3s ease, filter 0.3s ease;
-  cursor: default;
+  gap: 12px;
+  flex-shrink: 0;
+  padding: 0;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  white-space: nowrap;
+  opacity: 0.9;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
+
+.logostrip-item svg {
+  width: 30px;
+  height: 30px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
 .logostrip-item span {
   font-family: 'Anton', sans-serif;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-size: 1.12rem;
-  color: var(--ink);
-  white-space: nowrap;
-}
-.logostrip-item:hover {
-  transform: translateY(-4px);
-  opacity: 1;
-  filter: grayscale(0);
+  letter-spacing: 0.08em;
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  color: #1a1a1a;
+  font-weight: 800;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+.logostrip-item:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.logostrip-item:hover svg {
+  transform: scale(1.1);
+}
+
+/* Responsive: tablet */
 @media (max-width: 900px) {
-  .logostrip-row {
-    justify-content: center;
+  .logostrip {
+    padding: 44px 0;
   }
-  .logostrip-item {
-    flex: 1 1 42%;
+  .logostrip-track {
+    gap: clamp(36px, 5vw, 60px);
+  }
+  .logostrip-item svg {
+    width: 26px;
+    height: 26px;
+  }
+  .logostrip-item span {
+    font-size: 1rem;
   }
 }
+
+/* Responsive: mobile */
 @media (max-width: 520px) {
-  .logostrip-item {
-    flex: 1 1 100%;
+  .logostrip {
+    padding: 36px 0;
+  }
+  .logostrip-title {
+    margin-bottom: 24px;
+  }
+  .logostrip-track {
+    gap: clamp(28px, 4vw, 40px);
+  }
+  .logostrip-item svg {
+    width: 24px;
+    height: 24px;
+  }
+  .logostrip-item span {
+    font-size: 0.9rem;
   }
 }
