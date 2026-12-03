@@ -5,7 +5,10 @@ import { FiPhone, FiMail, FiMapPin } from 'react-icons/fi';
 import Toast from './Toast';
 import './Contact.css';
 
-const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:5000';
+const defaultApiBase = import.meta.env.PROD
+  ? 'https://econext-house-design.onrender.com'
+  : 'http://localhost:5000';
+const API_BASE = (import.meta.env.VITE_API_BASE || defaultApiBase).replace(/\/+$/, '');
 
 const initialForm = {
   firstName: '',
