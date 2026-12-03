@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import Logo from './Logo';
 
-export default function Toast({ open, type = 'success', message, onClose, duration = 3000 }) {
+export default function Toast({ open, type = 'success', message, name, onClose, duration = 3000 }) {
   useEffect(() => {
     if (!open) return;
     const t = setTimeout(() => onClose?.(), duration);
@@ -13,14 +14,28 @@ export default function Toast({ open, type = 'success', message, onClose, durati
       <AnimatePresence>
         {open && (
           <motion.div
-            className={`toast ${type}`}
-            initial={{ opacity: 0, y: -10, scale: 0.98 }}
+            className={`toast ${type}${type === 'success' && name ? ' toast-branded' : ''}`}
+            initial={{ opacity: 0, y: -18, scale: 0.94 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.98 }}
-            transition={{ duration: 0.25, ease: 'easeOut' }}
+            exit={{ opacity: 0, y: -12, scale: 0.96 }}
+            transition={{ type: 'spring', stiffness: 360, damping: 28 }}
             role="status"
           >
-            {message}
+            {type === 'success' && name ? (
+              <>
+                <div className="toast-brand">
+                  <Logo size={24} variant="nav" id="toast" />
+                </div>
+                <p className="toast-title">Thank you, {name}!</p>
+                <p className="toast-message">{message}</p>
+                <motion.span
+                  className="toast-progress"
+                  initial={{ scaleX: 1 }}
+                  animate={{ scaleX: 0 }}
+                  transition={{ duration: duration / 1000, ease: 'linear' }}
+                />
+              </>
+            ) : message}
           </motion.div>
         )}
       </AnimatePresence>

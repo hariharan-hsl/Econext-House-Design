@@ -26,7 +26,7 @@ export default function Contact() {
   const [status, setStatus] = useState({ type: '', text: '' });
   const [loading, setLoading] = useState(false);
   const [touched, setTouched] = useState({});
-  const [toast, setToast] = useState({ open: false, type: 'success', message: '' });
+  const [toast, setToast] = useState({ open: false, type: 'success', message: '', name: '' });
 
   const errors = useMemo(() => {
     const e = {};
@@ -61,9 +61,10 @@ export default function Contact() {
       return;
     }
     setLoading(true);
+    const submittedName = `${form.firstName} ${form.lastName}`.trim();
     try {
       const res = await axios.post(`${API_BASE}/api/enquiries`, {
-        name: `${form.firstName} ${form.lastName}`.trim(),
+        name: submittedName,
         email: form.email,
         phone: form.phone || 'N/A',
         service: `${form.service} • ${form.property}`,
@@ -72,7 +73,7 @@ export default function Contact() {
       });
       const msg = res.data.message || 'Enquiry sent successfully!';
       setStatus({ type: 'success', text: msg });
-      setToast({ open: true, type: 'success', message: msg });
+      setToast({ open: true, type: 'success', message: msg, name: submittedName });
       setForm(initialForm);
       setTouched({});
     } catch (err) {
@@ -96,6 +97,7 @@ export default function Contact() {
         open={toast.open}
         type={toast.type}
         message={toast.message}
+        name={toast.name}
         onClose={() => setToast((t) => ({ ...t, open: false }))}
         duration={3000}
       />
