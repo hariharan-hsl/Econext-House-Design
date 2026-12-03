@@ -1,0 +1,64 @@
+.logostrip {
+  padding: 46px 0;
+  background: var(--white);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.logostrip-title {
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+
+.logostrip-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.logostrip-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 150px;
+  justify-content: center;
+  padding: 10px 8px;
+  filter: grayscale(0.35);
+  opacity: 0.78;
+  transition: transform 0.3s ease, opacity 0.3s ease, filter 0.3s ease;
+  cursor: default;
+}
+.logostrip-item span {
+  font-family: 'Anton', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 1.12rem;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.logostrip-item:hover {
+  transform: translateY(-4px);
+  opacity: 1;
+  filter: grayscale(0);
+}
+
+@media (max-width: 900px) {
+  .logostrip-row {
+    justify-content: center;
+  }
+  .logostrip-item {
+    flex: 1 1 42%;
+  }
+}
+@media (max-width: 520px) {
+  .logostrip-item {
+    flex: 1 1 100%;
+  }
+}

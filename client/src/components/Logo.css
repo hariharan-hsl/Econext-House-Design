@@ -1,0 +1,65 @@
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  line-height: 1;
+}
+
+.brand-mark {
+  display: block;
+  flex: 0 0 auto;
+  filter: drop-shadow(0 3px 8px rgba(47, 125, 51, 0.25));
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.brand:hover .brand-mark {
+  transform: translateY(-3px) rotate(-4deg);
+}
+
+.brand-words {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.brand-name {
+  font-family: 'Anton', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #1f6b2c;
+  white-space: nowrap;
+}
+.brand-name-light {
+  color: #8bc34a;
+}
+
+.brand-nav .brand-name {
+  font-size: 1.3rem;
+}
+.brand-stacked .brand-name {
+  font-size: 1.75rem;
+}
+
+.brand-tag {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.58rem;
+  letter-spacing: 0.42em;
+  color: #6b7f70;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.brand-mark-only .brand-mark {
+  width: auto;
+}
+
+/* on dark backgrounds */
+.brand-on-dark .brand-name {
+  color: #ffffff;
+}
+.brand-on-dark .brand-name-light {
+  color: var(--lime, #a3e635);
+}
+.brand-on-dark .brand-tag {
+  color: rgba(255, 255, 255, 0.6);
+}

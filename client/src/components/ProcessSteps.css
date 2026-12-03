@@ -1,0 +1,90 @@
+.process { background: var(--cream); }
+.process-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+.process-head > div { max-width: 700px; }
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+.process-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 26px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.process-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+.process-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.process-star {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+}
+.process-star.dark { background: var(--forest); color: var(--lime); }
+.process-star.lime { background: var(--lime); color: var(--forest); }
+.process-week {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  background: rgba(20,83,45,0.07);
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+.process-n {
+  font-family: 'Anton', sans-serif;
+  font-size: 3.2rem;
+  color: rgba(20, 83, 45, 0.14);
+  line-height: 1;
+  display: block;
+  margin-bottom: 6px;
+}
+.process-card h3 {
+  font-family: 'Anton', sans-serif;
+  text-transform: uppercase;
+  font-size: 1.35rem;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+  margin-bottom: 8px;
+}
+.process-card p { color: var(--muted); font-size: 0.95rem; }
+
+.process-cta {
+  margin-top: 30px;
+  padding: 34px 36px;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  background: var(--forest);
+}
+.process-cta h3 {
+  color: var(--white);
+  font-size: clamp(1.4rem, 2.6vw, 2.2rem);
+  max-width: 680px;
+}
+@media (max-width: 1000px) {
+  .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .process-grid { grid-template-columns: 1fr; }
+  .process-cta { padding: 26px; }
+}
