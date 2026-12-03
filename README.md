@@ -22,10 +22,13 @@ Server runs on `http://localhost:5000`.
 ### 2) Client
 ```bash
 cd client
+cp .env.example .env
 npm install
 npm run dev
 ```
 Client runs on `http://localhost:5173`.
+
+For Vercel, set `VITE_API_BASE` in the project environment variables to the deployed API URL (for example, `https://econext-house-design.onrender.com`) and redeploy. Set `CLIENT_ORIGIN` on the API service to your Vercel site URL.
 
 ## MongoDB Atlas setup
 1. Create a cluster in MongoDB Atlas.
