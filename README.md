@@ -1,6 +1,6 @@
 # EcoNext (MERN + Three.js) — House Construction Website
 
-Static-style marketing site with a contact/enquiry form that saves to MongoDB Atlas.
+Static-style marketing site with a contact/enquiry form that saves to MongoDB Atlas and Formspree.
 
 ## Stack
 - Client: React (Vite), Three.js via @react-three/fiber + @react-three/drei, Framer Motion
@@ -29,7 +29,7 @@ npm run dev
 ```
 Client runs on `http://localhost:5173`.
 
-For Vercel, production builds default to `https://econext-house-design.onrender.com`; optionally set `VITE_API_BASE` in the project environment variables to override it, then redeploy. Set `CLIENT_ORIGIN` on the API service to a comma-separated list of allowed Vercel origins (no trailing slashes) when production and preview URLs are both used. Local development on `http://localhost:5173` is allowed automatically.
+For Vercel, production builds default to `https://econext-house-design.onrender.com`; optionally set `VITE_API_BASE` in the project environment variables to override it, then redeploy. Contact submissions are also sent to the configured Formspree form. Set `CLIENT_ORIGIN` on the API service to a comma-separated list of allowed Vercel origins (no trailing slashes) when production and preview URLs are both used. Local development on `http://localhost:5173` is allowed automatically.
 
 ## MongoDB Atlas setup
 1. Create a cluster in MongoDB Atlas.

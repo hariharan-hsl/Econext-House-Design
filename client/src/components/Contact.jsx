@@ -9,6 +9,7 @@ const defaultApiBase = import.meta.env.PROD
   ? 'https://econext-house-design.onrender.com'
   : 'http://localhost:5000';
 const API_BASE = (import.meta.env.VITE_API_BASE || defaultApiBase).replace(/\/+$/, '');
+const FORMSPREE_URL = 'https://formspree.io/f/xqpbzaag';
 
 const initialForm = {
   firstName: '',
@@ -63,21 +64,47 @@ export default function Contact() {
     setLoading(true);
     const submittedName = `${form.firstName} ${form.lastName}`.trim();
     try {
-      const res = await axios.post(`${API_BASE}/api/enquiries`, {
-        name: submittedName,
-        email: form.email,
-        phone: form.phone || 'N/A',
-        service: `${form.service} • ${form.property}`,
-        budget: form.subject || '',
-        message: form.message,
-      });
-      const msg = res.data.message || 'Enquiry sent successfully!';
-      setStatus({ type: 'success', text: msg });
-      setToast({ open: true, type: 'success', message: msg, name: submittedName });
-      setForm(initialForm);
-      setTouched({});
+      const formData = new FormData(e.currentTarget);
+      formData.append('name', submittedName);
+      const [databaseResult, formspreeResult] = await Promise.allSettled([
+        axios.post(`${API_BASE}/api/enquiries`, {
+          name: submittedName,
+          email: form.email,
+          phone: form.phone || 'N/A',
+          service: `${form.service} • ${form.property}`,
+          budget: form.subject || '',
+          message: form.message,
+        }),
+        axios.post(FORMSPREE_URL, formData, {
+          headers: { Accept: 'application/json' },
+        }),
+      ]);
+
+      if (databaseResult.status === 'fulfilled' && formspreeResult.status === 'fulfilled') {
+        const msg = formspreeResult.value.data?.message
+          || databaseResult.value.data.message
+          || 'Enquiry submitted successfully!';
+        setStatus({ type: 'success', text: msg });
+        setToast({ open: true, type: 'success', message: msg, name: submittedName });
+        setForm(initialForm);
+        setTouched({});
+      } else if (databaseResult.status === 'fulfilled' || formspreeResult.status === 'fulfilled') {
+        const savedBy = databaseResult.status === 'fulfilled' ? 'MongoDB' : 'Formspree';
+        const failedAt = databaseResult.status === 'rejected' ? 'MongoDB' : 'Formspree';
+        const msg = `Your enquiry was received by ${savedBy}, but could not be saved to ${failedAt}. Please contact us before submitting again.`;
+        setStatus({ type: 'error', text: msg });
+        setToast({ open: true, type: 'error', message: msg });
+      } else {
+        const databaseError = databaseResult.reason?.response?.data?.message || 'Request failed.';
+        const formspreeError = formspreeResult.reason?.response?.data?.errors
+          ?.map((error) => error.message)
+          .join(' ') || formspreeResult.reason?.response?.data?.error || 'Request failed.';
+        const msg = `Could not submit your enquiry. Formspree: ${formspreeError} MongoDB: ${databaseError}`;
+        setStatus({ type: 'error', text: msg });
+        setToast({ open: true, type: 'error', message: msg });
+      }
     } catch (err) {
-      const msg = err?.response?.data?.message || 'Something went wrong. Please try again.';
+      const msg = err?.message || 'Unable to submit your enquiry. Please try again.';
       setStatus({ type: 'error', text: msg });
       setToast({ open: true, type: 'error', message: msg });
     } finally {
