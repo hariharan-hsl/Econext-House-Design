@@ -1,0 +1,237 @@
+/* ============================================================
+   Video Cards Section — responsive, live buttons, best mobile UX
+   Matches Econext design tokens. Added as new feature only.
+   ============================================================ */
+
+.vc-section {
+  padding: 96px 0;
+  background: var(--cream);
+}
+
+/* Header */
+.vc-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+.vc-header-text {
+  max-width: 700px;
+  margin: 0 auto;
+}
+.vc-lead {
+  color: var(--muted);
+  font-size: 1.05rem;
+  max-width: 560px;
+  margin: 16px auto 0;
+  line-height: 1.7;
+}
+
+/* Responsive grid */
+.vc-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: 1fr;
+}
+
+/* Card */
+.vc-card {
+  position: relative;
+  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.vc-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 70px rgba(16, 35, 26, 0.18);
+  border-color: rgba(20, 83, 45, 0.3);
+}
+.vc-card-hover {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 70px rgba(16, 35, 26, 0.18);
+  border-color: rgba(20, 83, 45, 0.3);
+}
+
+/* Media area */
+.vc-media-wrap {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  overflow: hidden;
+  background: #12331f;
+}
+
+.vc-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transform: scale(1);
+  transition: transform 0.4s ease;
+}
+.vc-card:hover .vc-video {
+  transform: scale(1.05);
+}
+
+.vc-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 83, 45, 0.15) 0%,
+    rgba(20, 83, 45, 0.35) 60%,
+    rgba(16, 35, 26, 0.55) 100%
+  );
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.vc-card:hover .vc-overlay {
+  opacity: 0.8;
+}
+
+/* Play button — live, working toggle */
+.vc-play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: none;
+  background: var(--lime);
+  color: var(--forest);
+  font-size: 1.5rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+  z-index: 3;
+  opacity: 0.95;
+}
+.vc-play-btn:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+  background: var(--lime-2);
+}
+.vc-play-btn:active {
+  transform: translate(-50%, -50%) scale(0.95);
+}
+.vc-play-btn.vc-playing {
+  background: var(--forest-2);
+  color: var(--white);
+}
+
+/* Content */
+.vc-content {
+  padding: 22px 24px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.vc-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.vc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(20, 83, 45, 0.1);
+  color: var(--forest);
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border: 1px solid rgba(20, 83, 45, 0.15);
+}
+.vc-title {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+}
+.vc-text {
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin: 0;
+}
+.vc-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  color: var(--forest);
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+.vc-cta:hover {
+  color: var(--forest-2);
+  transform: translateX(4px);
+}
+
+/* Tablet: 2 columns */
+@media (min-width: 768px) {
+  .vc-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+  .vc-media-wrap {
+    height: 300px;
+  }
+}
+
+/* Desktop: 3 columns */
+@media (min-width: 1024px) {
+  .vc-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .vc-media-wrap {
+    height: 320px;
+  }
+}
+
+/* Large desktop: 4 columns */
+@media (min-width: 1280px) {
+  .vc-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .vc-media-wrap {
+    height: 340px;
+  }
+}
+
+/* Mobile: extra small screens */
+@media (max-width: 480px) {
+  .vc-section {
+    padding: 72px 0;
+  }
+  .vc-header {
+    margin-bottom: 44px;
+  }
+  .vc-media-wrap {
+    height: 220px;
+  }
+  .vc-play-btn {
+    width: 56px;
+    height: 56px;
+  }
+  .vc-content {
+    padding: 18px 20px 22px;
+  }
+}

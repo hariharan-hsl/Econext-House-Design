@@ -5,6 +5,7 @@ import IntroBand from './components/IntroBand';
 import ProblemSection from './components/ProblemSection';
 import Services from './components/Services';
 import ProcessSteps from './components/ProcessSteps';
+import VideoCardsSection from './components/VideoCardsSection';
 import Projects from './components/Projects';
 import Gallery from './components/Gallery';
 import LogoStrip from './components/LogoStrip';
@@ -26,6 +27,7 @@ export default function App() {
       <ProblemSection />
       <Services />
       <ProcessSteps />
+      <VideoCardsSection />
       <Projects />
       <Gallery />
       <LogoStrip />
