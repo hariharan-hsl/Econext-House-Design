@@ -1,0 +1,212 @@
+/* ============================================================
+   Fullscreen Video Section — smooth cinematic showcase
+   Matches the Econext design tokens (forest, lime, cream).
+   ============================================================ */
+
+.fullvideo {
+  position: relative;
+  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+/* Video wrapper fills the viewport */
+.fullvideo-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.fullvideo-el {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  /* Smooth subtle scale movement (Ken Burns effect) */
+  transform: scale(1);
+  animation: fvKenBurns 20s ease-in-out infinite alternate;
+}
+
+@keyframes fvKenBurns {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+
+/* Dark forest shade so text stays readable */
+.fullvideo-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 83, 45, 0.35) 0%,
+    rgba(20, 83, 45, 0.45) 45%,
+    rgba(16, 35, 26, 0.62) 100%
+  );
+  pointer-events: none;
+}
+
+/* Overlay content centered on the video */
+.fullvideo-content {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 0 24px;
+  text-align: center;
+  pointer-events: none; /* let clicks pass to page below */
+}
+
+.fullvideo-content > * {
+  pointer-events: auto;
+}
+
+.fullvideo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--line);
+  color: var(--forest);
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  backdrop-filter: blur(8px);
+}
+
+.fullvideo-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0 5px rgba(163, 230, 53, 0.35);
+}
+
+.fullvideo-title {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(2.6rem, 7vw, 5.6rem);
+  color: var(--white);
+  margin: 20px 0 14px;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.fullvideo-lead {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  max-width: 640px;
+  margin: 0 auto 34px;
+  line-height: 1.7;
+}
+
+.fullvideo-actions {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 60px;
+}
+
+.fullvideo-actions .btn {
+  min-width: 170px;
+  justify-content: center;
+}
+
+.fullvideo-toggle {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  z-index: 4;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--forest);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.fullvideo-toggle:hover {
+  transform: scale(1.1);
+  background: var(--lime);
+}
+
+/* Scroll hint at bottom */
+.fullvideo-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  z-index: 4;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--white);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.fullvideo-scroll-line {
+  width: 2px;
+  height: 64px;
+  background: linear-gradient(
+    180deg,
+    var(--lime) 0%,
+    var(--lime) 40%,
+    rgba(163, 230, 53, 0) 100%
+  );
+  position: relative;
+}
+.fullvideo-scroll-line::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--lime);
+  animation: fvScrollDot 2s ease-in-out infinite;
+}
+
+@keyframes fvScrollDot {
+  0%, 100% { transform: translate(-50%, 0); opacity: 1; }
+  50% { transform: translate(-50%, 44px); opacity: 0.4; }
+}
+
+/* Responsive tweaks */
+@media (max-width: 900px) {
+  .fullvideo { min-height: 75vh; height: 75vh; }
+  .fullvideo-title { font-size: clamp(2rem, 9vw, 3.6rem); }
+  .fullvideo-actions { margin-bottom: 40px; }
+  .fullvideo-toggle { right: 16px; bottom: 16px; width: 40px; height: 40px; }
+}
+
+@media (max-width: 620px) {
+  .fullvideo { min-height: 65vh; height: 65vh; }
+  .fullvideo-actions { flex-direction: column; align-items: stretch; }
+  .fullvideo-actions .btn { width: 100%; min-width: auto; }
+  .fullvideo-scroll { bottom: 18px; }
+}

@@ -27,6 +27,13 @@ const clips = [
     poster:
       'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=80',
   },
+  {
+    src: '/videos/gemini_generated_video_090366ea.mp4',
+    label: 'AI-generated house design showcase',
+    span: 'wide',
+    poster:
+      'https://images.unsplash.com/photo-1600596543065-94deff3c67d1?auto=format&fit=crop&w=1400&q=80',
+  },
 ];
 
 export default function VideoShowcase() {

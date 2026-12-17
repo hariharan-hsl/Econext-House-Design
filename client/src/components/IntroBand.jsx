@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, useInView } from 'framer-motion';
-import { FiArrowRight, FiPlay } from 'react-icons/fi';
+import { useInView } from 'framer-motion';
+import { FiArrowRight } from 'react-icons/fi';
 import './IntroBand.css';
 
 function useCountUp(target, duration = 1400, start = false) {
@@ -20,8 +20,16 @@ function useCountUp(target, duration = 1400, start = false) {
 
 export default function IntroBand() {
   const ref = useRef(null);
+  const videoRef = useRef(null);
   const inView = useInView(ref, { once: true, amount: 0.5 });
   const years = useCountUp(8, 1400, inView);
+
+  // Auto-play video when section scrolls into view (muted, loop, highest quality).
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el || !inView) return;
+    el.play().catch(() => {});
+  }, [inView]);
 
   return (
     <section className="section intro-band" id="about">
@@ -54,25 +62,18 @@ export default function IntroBand() {
         </div>
       </div>
 
-      <motion.div
-        className="container intro-banner"
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.55 }}
-      >
-        <img
-          src="https://preview.raddito.net/econext/wp-content/uploads/sites/238/2026/06/faq-image.webp"
-          alt="Modern sustainable home with solar panels"
-          loading="lazy"
-          onError={(e) => {
-            e.currentTarget.src =
-              'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1800&q=80';
-          }}
+      <div className="container intro-banner">
+        <video
+          ref={videoRef}
+          className="intro-banner-el"
+          src="/videos/gemini_generated_video_090366ea.mp4"
+          muted
+          loop
+          playsInline
+          preload="auto"
+          poster="https://images.unsplash.com/photo-1600596543065-94deff3c67d1?auto=format&fit=crop&w=1920&q=80"
+          aria-label="House design showcase"
         />
-        <button className="intro-play" aria-label="Play video">
-          <FiPlay />
-        </button>
         <div className="intro-banner-overlay">
           <div className="intro-banner-badge">
             <span className="intro-banner-dot" />
@@ -80,7 +81,7 @@ export default function IntroBand() {
           </div>
           <p>Powered by clean energy — built to save you money every single month.</p>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

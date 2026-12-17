@@ -1,10 +1,10 @@
 import Navbar from './components/Navbar';
+import FullscreenBanner from './components/FullscreenBanner';
 import Hero from './components/Hero';
 import IntroBand from './components/IntroBand';
 import ProblemSection from './components/ProblemSection';
 import Services from './components/Services';
 import ProcessSteps from './components/ProcessSteps';
-import VideoShowcase from './components/VideoShowcase';
 import Projects from './components/Projects';
 import Gallery from './components/Gallery';
 import LogoStrip from './components/LogoStrip';
@@ -20,12 +20,12 @@ export default function App() {
   return (
     <div className="app">
       <Navbar />
+      <FullscreenBanner />
       <Hero />
       <IntroBand />
       <ProblemSection />
       <Services />
       <ProcessSteps />
-      <VideoShowcase />
       <Projects />
       <Gallery />
       <LogoStrip />

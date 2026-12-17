@@ -1,0 +1,34 @@
+/* ============================================================
+   Fullscreen Banner — 4k video hero banner
+   Added as a standalone feature; existing components untouched.
+   ============================================================ */
+
+.fullscreen-banner {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+  overflow: hidden;
+  background: #000;
+}
+
+.banner-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.banner-el {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  /* No scale/animation — clean static playback */
+  transform: none;
+  transition: none;
+}
